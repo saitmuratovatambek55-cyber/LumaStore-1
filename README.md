@@ -10,8 +10,8 @@ A student-built electronics and everyday tech accessories shop. The project incl
 - `server.py` – Python HTTP server and JSON API.
 - `database.sql` – creates and seeds the five database tables.
 - `shop.db` – sample SQLite database.
-- `images/diagram.png` – system architecture diagram.
-- `images/database.png` – database relationship diagram.
+- `images/architecture.svg` – system architecture diagram.
+- `images/database.svg` – database relationship diagram.
 
 ## 2. System architecture
 The browser frontend (HTML, CSS and JavaScript) sends HTTP requests to the Python backend (`server.py`). Python runs SQL queries on SQLite. The database returns rows; Python sends JSON responses; JavaScript displays the results.
