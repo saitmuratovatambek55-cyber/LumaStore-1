@@ -7,8 +7,9 @@ A student-built electronics and everyday tech accessories shop. The project incl
 - `css/style.css` – responsive styling.
 - `js/shop-api.js` – product loading, search, cart and API requests.
 - `register.html` – customer registration form.
-- `server.py` – Python HTTP server and JSON API.
-- `database.sql` – creates and seeds the five database tables.
+- `login.html` – returning customer sign-in page.
+- `server.py` – Python HTTP server, account API, session management and order API.
+- `database.sql` – creates and seeds five shop tables plus a `sessions` table for sign-in.
 - `shop.db` – sample SQLite database.
 - `images/architecture.svg` – system architecture diagram.
 - `images/database.svg` – database relationship diagram.
@@ -53,7 +54,9 @@ FROM order_items JOIN products ON order_items.product_id = products.id;
 
 **Database:** stores categories, products, customers, orders and order details in related tables.
 
-**Registration flow:** a customer fills in the form; JavaScript checks that passwords match; it sends details to Python; Python validates and hashes the password; an SQL INSERT saves the user; the backend returns a success or error message.
+**Registration flow:** a customer fills in the form; JavaScript checks that passwords match; Python validates the details and stores a salted PBKDF2 password hash; the user is saved in SQLite; a random session token is issued in an HttpOnly cookie.
+
+**Sign-in flow:** a customer can sign in on any device using the same email and password, provided all devices reach the same deployed backend and persistent database. Python verifies the password hash and creates a session that lasts up to 30 days. Sign-out revokes the current session. The browser never receives the password hash or raw session token through JavaScript.
 
 **Order flow:** JavaScript sends product IDs and quantities; Python validates the user and products; it inserts one order row, then an `order_items` row for each product and returns the order ID.
 
@@ -64,7 +67,9 @@ Requires Python 3:
 ```bash
 python3 server.py
 ```
-Open http://localhost:8000. Register a customer before using the demo checkout. This learning project does not process real payments.
+Open http://localhost:8000. Create an account or sign in before using the demo checkout. This learning project does not process real payments.
 
 ## Important notes
-Password hashing and checkout are educational examples only. A production service should use Argon2 or bcrypt, HTTPS, secure sessions, robust validation and a real payment provider. GitHub stores the source but does not run Python; registration and order storage need Python-capable hosting. GitHub Pages alone only serves the static frontend.
+**Important deployment requirements:** GitHub stores the source code but does not run this Python backend. To make accounts work across devices, deploy the whole app to a Python-capable host and attach a persistent disk/database. Set `DATABASE_PATH` to a file on that persistent disk and set `SESSION_COOKIE_SECURE=1` when HTTPS is enabled. SQLite is suitable for a single app instance with persistent storage; for multiple instances use a managed shared database and adapt the database layer. GitHub Pages alone cannot run registration or login.
+
+The backend uses salted PBKDF2-HMAC-SHA256 password hashes, random opaque session tokens, hashed session-token storage, HttpOnly/SameSite cookies, expiry and server-side authentication for orders. This is a learning project, not a security-audited production service: before real commercial use, add HTTPS-only deployment, rate limiting, email verification, password reset, CSRF protection appropriate to the deployment, monitoring, backups and professional security review. No real payments are collected.
