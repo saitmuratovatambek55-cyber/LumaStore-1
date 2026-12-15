@@ -7,7 +7,7 @@ const demoProducts=[
 {id:6,name:"SnapGrip Phone Stand",category:"Accessories",price:18,description:"A sturdy stand for calls, videos and recipes.",emoji:"📱",colour:"#f9e3ed"},
 {id:7,name:"TravelPower 10K",category:"Power",price:45,description:"A compact 10,000 mAh power bank for daily trips.",emoji:"🔋",colour:"#e5eadf"},
 {id:8,name:"Studio Mouse",category:"Accessories",price:27,description:"A comfortable wireless mouse for work and study.",emoji:"🖱️",colour:"#e9e5dd"}];
-let products=[...demoProducts],cart=[],currentUser=null; window.lumaProducts=products;
+let products=[...demoProducts],cart=(()=>{try{return JSON.parse(localStorage.getItem("luma_cart")||"[]")}catch{return []}})(),currentUser=null; window.lumaProducts=products;
 const $=s=>document.querySelector(s),money=v=>"$"+Number(v).toFixed(2);
 async function api(path,options={}){
  const response=await fetch(path,{...options,headers:{"Content-Type":"application/json",...(options.headers||{})},credentials:"same-origin"});
@@ -26,6 +26,7 @@ function renderProducts(){
 }
 function addToCart(id){const p=products.find(x=>x.id===id);if(!p)return;const found=cart.find(x=>x.id===id);found?found.quantity++:cart.push({...p,quantity:1});updateCart();toast(p.name+" added to your bag")}
 function updateCart(){
+ try{localStorage.setItem("luma_cart",JSON.stringify(cart))}catch{}
  const count=$("#cart-count"),items=$("#cart-items"),total=$("#cart-total");
  if(count)count.textContent=cart.reduce((s,x)=>s+x.quantity,0);
  if(items)items.innerHTML=cart.length?cart.map(x=>'<div class="cart-row"><span>'+escapeHTML(x.name)+' × '+x.quantity+'</span><span>'+money(x.price*x.quantity)+' <button data-remove="'+x.id+'">Remove</button></span></div>').join(""):"<p>Your bag is empty.</p>";
