@@ -10,19 +10,21 @@ A student-built electronics and everyday tech accessories shop. The project incl
 - `login.html` – returning customer sign-in page.
 - `server.py` – Python HTTP server, account API, session management and order API.
 - `database.sql` – creates and seeds five shop tables plus a `sessions` table for sign-in.
-- `shop.db` – sample SQLite database.
+- `Procfile` – start command used by compatible Python hosting platforms.
 - `images/architecture.svg` – system architecture diagram.
 - `images/database.svg` – database relationship diagram.
 
 ## 2. System architecture
 The browser frontend (HTML, CSS and JavaScript) sends HTTP requests to the Python backend (`server.py`). Python runs SQL queries on SQLite. The database returns rows; Python sends JSON responses; JavaScript displays the results.
 
-## 3. Database design – five tables
+## 3. Database design – five core tables plus sessions
 1. **categories** – category names and descriptions.
 2. **products** – product details and a foreign key to categories.
 3. **users** – registered customer details and password hashes.
 4. **orders** – one record per order, linked to a user.
 5. **order_items** – products, quantities and unit prices in each order.
+
+The additional **sessions** table stores hashed, expiring login-session tokens. It is separate from the five core shop tables and is required to keep sign-in state on each device.
 
 Primary keys uniquely identify rows. Foreign keys connect `products.category_id` to `categories.id`, `orders.user_id` to `users.id`, and `order_items.order_id/product_id` to `orders.id/products.id`. One category has many products; one user has many orders; one order has many order items; one product can appear in many order items. `order_items` resolves the many-to-many relationship between orders and products.
 
