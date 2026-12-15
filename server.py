@@ -23,6 +23,8 @@ def hash_password(password):
     digest=hashlib.pbkdf2_hmac("sha256",password.encode(),salt,ITERATIONS)
     return f"pbkdf2_sha256:{ITERATIONS}:{salt.hex()}:{digest.hex()}"
 def verify(password,stored):
+    if stored and re.fullmatch(r"[0-9a-f]{64}",stored):
+        return hmac.compare_digest(hashlib.sha256(password.encode()).hexdigest(),stored),True
     try:
         alg,count,salt,digest=stored.split(":"); count=int(count)
         if alg!="pbkdf2_sha256" or not 100000<=count<=2000000: return False,False
