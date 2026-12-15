@@ -7,7 +7,7 @@ const demoProducts=[
 {id:6,name:"SnapGrip Phone Stand",category:"Accessories",price:18,description:"A sturdy stand for calls, videos and recipes.",emoji:"📱",colour:"#f9e3ed"},
 {id:7,name:"TravelPower 10K",category:"Power",price:45,description:"A compact 10,000 mAh power bank for daily trips.",emoji:"🔋",colour:"#e5eadf"},
 {id:8,name:"Studio Mouse",category:"Accessories",price:27,description:"A comfortable wireless mouse for work and study.",emoji:"🖱️",colour:"#e9e5dd"}];
-let products=[...demoProducts],cart=[],currentUser=null;
+let products=[...demoProducts],cart=[],currentUser=null; window.lumaProducts=products;
 const $=s=>document.querySelector(s),money=v=>"$"+Number(v).toFixed(2);
 async function api(path,options={}){
  const response=await fetch(path,{...options,headers:{"Content-Type":"application/json",...(options.headers||{})},credentials:"same-origin"});
@@ -15,7 +15,7 @@ async function api(path,options={}){
  if(!response.ok)throw new Error(data.error||"The request could not be completed.");
  return data;
 }
-async function loadProducts(){try{products=await api("/api/products")}catch{products=[...demoProducts]}renderProducts()}
+async function loadProducts(){try{products=await api("/api/products")}catch{products=[...demoProducts]}window.lumaProducts=products;renderProducts()}
 function escapeHTML(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function renderProducts(){
  const search=($("#search")?.value||"").toLowerCase(),category=$("#category")?.value||"all";
