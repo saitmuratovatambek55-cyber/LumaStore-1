@@ -75,3 +75,19 @@ Open http://localhost:8000. Create an account or sign in before using the demo c
 **Important deployment requirements:** GitHub stores the source code but does not run this Python backend. To make accounts work across devices, deploy the whole app to a Python-capable host and attach a persistent disk/database. Set `DATABASE_PATH` to a file on that persistent disk and set `SESSION_COOKIE_SECURE=1` when HTTPS is enabled. SQLite is suitable for a single app instance with persistent storage; for multiple instances use a managed shared database and adapt the database layer. GitHub Pages alone cannot run registration or login.
 
 The backend uses salted PBKDF2-HMAC-SHA256 password hashes, random opaque session tokens, hashed session-token storage, HttpOnly/SameSite cookies, expiry and server-side authentication for orders. This is a learning project, not a security-audited production service: before real commercial use, add HTTPS-only deployment, rate limiting, email verification, password reset, CSRF protection appropriate to the deployment, monitoring, backups and professional security review. No real payments are collected.
+
+
+## Advanced store features
+- Customer wishlist stored in the database (requires sign-in).
+- Customer account page with order history and status tracking.
+- Product reviews with a verified-purchase requirement.
+- Product comparison list, recently viewed products and a browser-saved cart.
+- Dark mode preference.
+- Stock quantities are checked at checkout and reduced when a demo order is placed.
+- Admin dashboard for order status updates, sales totals and adding products.
+
+### Admin setup
+Set the Render environment variable `ADMIN_EMAIL` to the email address of the account that should administer the store. Register that account (or sign in again after setting the variable), then visit `/admin.html`. Never add an admin password or secret to source code.
+
+### Feature and deployment limitations
+This remains a learning/demo shop. Checkout records demo orders and does not collect payments. Email confirmations require an SMTP/email provider and are not enabled by default. Coupon validation has an API endpoint but requires coupons to be created in the database; there is not yet a customer-facing coupon workflow. Currency display is currently USD. Product image URLs can be entered in the admin form, but image hosting/storage is external. Before real commercial use, add rate limiting, CSRF protections tailored to the deployment, email verification, password reset, monitoring, backups and a security review. Persistent Render storage must be configured separately for SQLite data to survive instance replacement.
