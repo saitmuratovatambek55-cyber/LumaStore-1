@@ -1,4 +1,4 @@
--- Five shop tables plus sessions for secure account login.
+-- Six core LumaStore tables plus support tables created by server.py.
 PRAGMA foreign_keys=ON;
 CREATE TABLE IF NOT EXISTS categories(id INTEGER PRIMARY KEY AUTOINCREMENT,name TEXT NOT NULL UNIQUE,description TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS products(id INTEGER PRIMARY KEY AUTOINCREMENT,category_id INTEGER NOT NULL,name TEXT NOT NULL,price REAL NOT NULL CHECK(price>=0),description TEXT NOT NULL,emoji TEXT,colour TEXT,FOREIGN KEY(category_id) REFERENCES categories(id));
