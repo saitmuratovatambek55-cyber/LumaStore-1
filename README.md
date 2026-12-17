@@ -25,7 +25,7 @@ LumaStore is a student online shop for everyday technology accessories. It uses 
 | `images/account-flow.svg` | Diagram 4: customer registration and login |
 | `images/shopping-flow.svg` | Diagram 5: browsing products and using the shopping bag |
 | `images/admin-flow.svg` | Diagram 6: administrator access and inventory management |
-| `images/products/*.svg` | Eight custom 3D-style product illustrations, each beside a pencil for visual size comparison |
+| `js/product-3d.js` | Interactive Three.js 3D models for all eight products, each displayed beside a 3D pencil |
 | `Procfile` | Hosting start command |
 
 ## 2. Six system diagrams
@@ -79,7 +79,7 @@ The six core tables are `categories`, `products`, `users`, `orders`, `order_item
 
 ## 3. Product illustrations
 
-Each of the eight catalogue products has its own custom SVG illustration in `images/products/`. The illustration is designed to look dimensional and includes a standard pencil as a visual size reference. These are original vector illustrations, not photographs or measured engineering drawings; the pencil comparison is illustrative and not an exact physical scale.
+Each of the eight catalogue products is built as a real 3D scene using Three.js geometry (not a flat image). Each scene includes a 3D pencil beside the product as a visual size reference. The models rotate slowly, can be rotated by dragging, and can be reset with a double-click. They are interactive illustrative models, not exact engineering/CAD replicas or guaranteed physical-scale measurements. The viewer loads Three.js from a CDN, so an internet connection is needed for the 3D previews.
 
 ## 4. How the website works in simple words
 
@@ -194,7 +194,7 @@ Open `http://localhost:8000` in a browser.
 - Admin and customer order pages use periodic refresh (5 seconds for admin, 10 seconds for customers), so updates can take a few seconds to appear.
 - Email confirmations require an email provider and are not connected.
 - Customer accounts and orders need persistent storage configured on Render so they survive restarts and redeployments.
-- The product visuals are 3D-style SVG illustrations, not actual product photos or exact-scale CAD models.
+- The interactive models are simplified 3D geometry, not exact CAD replicas or dimensionally certified product models.
 - The website has not yet had a complete end-to-end test on the live Render deployment.
 - This is an educational project and has not been security-audited for commercial use.
 
