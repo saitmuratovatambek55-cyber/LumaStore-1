@@ -3,7 +3,7 @@
 **Grade 10 ENG project**  
 LumaStore is a student online shop for everyday technology accessories. It uses HTML, CSS and JavaScript for the customer interface, Python for the backend, and SQLite for persistent information.
 
-**Live website:** https://lumastore-1-1.onrender.com  
+**Live website:** https://lumastore-1-4.onrender.com/  
 **GitHub repository:** https://github.com/saitmuratovatambek55-cyber/LumaStore-1
 
 ## 1. Project files
