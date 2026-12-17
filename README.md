@@ -25,6 +25,7 @@ LumaStore is a student online shop for everyday technology accessories. It uses 
 | `images/account-flow.svg` | Diagram 4: customer registration and login |
 | `images/shopping-flow.svg` | Diagram 5: browsing products and using the shopping bag |
 | `images/admin-flow.svg` | Diagram 6: administrator access and inventory management |
+| `images/products/*.svg` | Eight custom 3D-style product illustrations, each beside a pencil for visual size comparison |
 | `Procfile` | Hosting start command |
 
 ## 2. Six system diagrams
@@ -56,7 +57,7 @@ The six core tables are `categories`, `products`, `users`, `orders`, `order_item
 
 ![LumaStore order and admin flow](images/order-flow.svg)
 
-**How it works:** A customer selects products, signs in and submits an order. Python validates the request and saves the order and its items. An administrator can view orders and update their status. The current admin dashboard loads orders when opened; automatic live refresh is not yet implemented.
+**How it works:** A customer selects products, signs in and submits an order. Python validates the request and saves the order and its items. An administrator can view orders and update their status. The admin dashboard checks for new orders every 5 seconds while open. Customer order history checks for status changes every 10 seconds. This is periodic polling, not an instant WebSocket connection.
 
 ### Diagram 4 – Registration and login
 
@@ -74,9 +75,13 @@ The six core tables are `categories`, `products`, `users`, `orders`, `order_item
 
 ![LumaStore administrator and inventory flow](images/admin-flow.svg)
 
-**How it works:** The administrator signs in using the account configured by the `ADMIN_EMAIL` environment variable. Python checks the session and admin role before allowing protected actions. The dashboard can show shop information and authorised management controls.
+**How it works:** The administrator signs in using the account configured by the `ADMIN_EMAIL` environment variable. Python checks the session and admin role before allowing protected actions. The dashboard refreshes the latest orders and summary every 5 seconds while the page is visible.
 
-## 3. How the website works in simple words
+## 3. Product illustrations
+
+Each of the eight catalogue products has its own custom SVG illustration in `images/products/`. The illustration is designed to look dimensional and includes a standard pencil as a visual size reference. These are original vector illustrations, not photographs or measured engineering drawings; the pencil comparison is illustrative and not an exact physical scale.
+
+## 4. How the website works in simple words
 
 1. **Frontend:** HTML creates the page, CSS styles it, and JavaScript makes the controls work.
 2. **Backend:** Python receives requests, checks the data and decides what should happen.
@@ -84,7 +89,7 @@ The six core tables are `categories`, `products`, `users`, `orders`, `order_item
 
 For example, when a customer places an order, JavaScript sends the product IDs and quantities to Python. Python checks the signed-in customer and product stock. It then saves one row in `orders` and one or more rows in `order_items`.
 
-## 4. Four SQL queries
+## 5. Four SQL queries
 
 ### Query 1 – Show products with their category names
 
@@ -128,7 +133,7 @@ JOIN products ON order_items.product_id = products.id;
 
 **Meaning:** Displays the products, quantities and saved prices in each order.
 
-## 5. In my own words – five explanations
+## 6. In my own words – five explanations
 
 **1. What is the frontend?**  
 The frontend is the part of LumaStore that customers see and use. HTML creates the page, CSS styles it, and JavaScript makes the buttons and forms interactive.
@@ -145,7 +150,7 @@ A customer enters their name, email and password. JavaScript sends the details t
 **5. How does placing an order work?**  
 A signed-in customer adds products to the bag and checks out. Python checks the products and stock, then saves the order and its individual items in the database.
 
-## 6. Other features
+## 7. Other features
 
 - **Wishlist:** saves products a customer wants to revisit.
 - **Product comparison:** lets customers compare products in the browser.
@@ -156,7 +161,7 @@ A signed-in customer adds products to the bag and checks out. Python checks the 
 - **Admin dashboard:** an authorised administrator can view recent orders, add products and change order statuses.
 - **Stock checking:** prevents orders from exceeding the available stock.
 
-## 7. Project checklist
+## 8. Project checklist
 
 | Requirement | Evidence in repository |
 |---|---|
@@ -173,7 +178,7 @@ A signed-in customer adds products to the bag and checks out. Python checks the 
 | Four SQL queries | Section 4 |
 | Five explanations in my own words | Section 5 |
 
-## 8. Running the project
+## 9. Running the project
 
 Install Python 3, then run:
 
@@ -183,12 +188,14 @@ python3 server.py
 
 Open `http://localhost:8000` in a browser.
 
-## 9. Important limitations
+## 10. Important limitations
 
 - Checkout creates a demo order; it does not collect real payments.
-- The admin dashboard currently loads orders when opened; automatic live refreshing has not been implemented yet.
+- Admin and customer order pages use periodic refresh (5 seconds for admin, 10 seconds for customers), so updates can take a few seconds to appear.
 - Email confirmations require an email provider and are not connected.
 - Customer accounts and orders need persistent storage configured on Render so they survive restarts and redeployments.
+- The product visuals are 3D-style SVG illustrations, not actual product photos or exact-scale CAD models.
+- The website has not yet had a complete end-to-end test on the live Render deployment.
 - This is an educational project and has not been security-audited for commercial use.
 
 **Project goal:** LumaStore helps me understand how a frontend, backend and relational database work together to create an online shop.
