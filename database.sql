@@ -17,3 +17,13 @@ INSERT OR IGNORE INTO products(id,category_id,name,price,description,emoji,colou
 (6,4,'SnapGrip Phone Stand',18,'A sturdy stand for calls and videos.','📱','#f9e3ed'),
 (7,3,'TravelPower 10K',45,'A compact 10,000 mAh power bank.','🔋','#e5eadf'),
 (8,4,'Studio Mouse',27,'A comfortable wireless mouse for work and study.','🖱️','#e9e5dd');
+
+-- Product illustrations with pencil scale reference.
+UPDATE products SET image_url='images/products/headphones.svg' WHERE id=1;
+UPDATE products SET image_url='images/products/keyboard.svg' WHERE id=2;
+UPDATE products SET image_url='images/products/speaker.svg' WHERE id=3;
+UPDATE products SET image_url='images/products/cable.svg' WHERE id=4;
+UPDATE products SET image_url='images/products/lamp.svg' WHERE id=5;
+UPDATE products SET image_url='images/products/stand.svg' WHERE id=6;
+UPDATE products SET image_url='images/products/powerbank.svg' WHERE id=7;
+UPDATE products SET image_url='images/products/mouse.svg' WHERE id=8;
