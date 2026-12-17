@@ -15,8 +15,8 @@ async function refreshDashboard(){
   document.querySelector("#stats").innerHTML=Object.entries(d.summary).map(([k,v])=>'<article class="stat-card"><span>'+escapeHTML(k)+'</span><strong>'+(k==="revenue"?"$"+Number(v).toFixed(2):Number(v).toLocaleString())+'</strong></article>').join("");
   const ids=new Set(d.orders.map(o=>o.id));
   if(!isFirstLoad&&[...ids].some(id=>!lastOrderIds.has(id)))document.querySelector("#admin-live-notice").textContent="A new order has arrived.";
-  lastOrderIds=ids;isFirstLoad=false;renderOrders(d.orders);
- }catch(e){document.querySelector("#admin-message").textContent=e.message;if(e.message.toLowerCase().includes("administrator"))clearInterval(window.lumaAdminRefresh)}
+  lastOrderIds=ids;isFirstLoad=false;renderOrders(d.orders);return true;
+ }catch(e){document.querySelector("#admin-message").textContent=e.message;if(e.message.toLowerCase().includes("administrator")||e.message.toLowerCase().includes("sign in"))clearInterval(window.lumaAdminRefresh);return false}
  finally{refreshBusy=false}
 }
 document.addEventListener("DOMContentLoaded",async()=>{
@@ -25,8 +25,7 @@ document.addEventListener("DOMContentLoaded",async()=>{
  const orders=document.querySelector("#orders-table");
  const live=document.createElement("p");live.id="admin-live-notice";live.className="muted";orders.before(live);
  const stamp=document.createElement("p");stamp.id="admin-refresh-time";stamp.className="muted";orders.before(stamp);
- try{await refreshDashboard();msg.textContent="Administrator access confirmed. New orders are checked automatically."}
- catch(e){msg.textContent=e.message;form.hidden=true;return}
+ const accessOk=await refreshDashboard();if(!accessOk){form.hidden=true;return}msg.textContent="Administrator access confirmed. New orders are checked automatically."
  form.onsubmit=async e=>{e.preventDefault();const x=Object.fromEntries(new FormData(e.currentTarget));x.price=Number(x.price);x.stock=Number(x.stock);x.category_id=Number(x.category_id);try{await api("/api/admin/product",{method:"POST",body:JSON.stringify(x)});alert("Product added.");e.currentTarget.reset();await refreshDashboard()}catch(err){alert(err.message)}};
  orders.addEventListener("change",async e=>{if(!e.target.dataset.order)return;try{await api("/api/admin/order-status",{method:"POST",body:JSON.stringify({order_id:Number(e.target.dataset.order),status:e.target.value})});await refreshDashboard()}catch(err){alert(err.message);await refreshDashboard()}});
  window.lumaAdminRefresh=setInterval(refreshDashboard,5000);
