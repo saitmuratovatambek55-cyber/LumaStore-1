@@ -11,7 +11,7 @@ DB=Path(os.environ.get("DATABASE_PATH",str(ROOT/"shop.db")))
 PORT=int(os.environ.get("PORT","8000"))
 COOKIE="lumastore_session"
 ITERATIONS=310000
-EMAIL=re.compile(r"^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")
+EMAIL=re.compile(r"^[^\s@]+@[^\s@]+\.[^\s@]+$")
 def connect():
     DB.parent.mkdir(parents=True,exist_ok=True)
     c=sqlite3.connect(DB,timeout=20); c.row_factory=sqlite3.Row
