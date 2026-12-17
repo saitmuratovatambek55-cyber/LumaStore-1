@@ -22,53 +22,59 @@ LumaStore is a student online shop for everyday technology accessories. It uses 
 | `images/architecture.svg` | Diagram 1: the frontend, backend and database |
 | `images/database.svg` | Diagram 2: the six core database tables and their links |
 | `images/order-flow.svg` | Diagram 3: how customers place orders and admins manage them |
+| `images/account-flow.svg` | Diagram 4: customer registration and login |
+| `images/shopping-flow.svg` | Diagram 5: browsing products and using the shopping bag |
+| `images/admin-flow.svg` | Diagram 6: administrator access and inventory management |
 | `Procfile` | Hosting start command |
 
-## 2. Three system diagrams
+## 2. Six system diagrams
 
 ### Diagram 1 – System architecture
 
 ![LumaStore system architecture](images/architecture.svg)
 
-**How to understand it:** The frontend is the part the customer sees. It sends requests to the Python backend. The backend validates the request and reads or saves information in the SQLite database. The answer then returns to the browser.
+**How it works:** The frontend is what the customer sees. It sends requests to the Python backend. Python validates requests and reads or saves information in SQLite. The response returns to the browser.
 
 ### Diagram 2 – Six database tables
 
 ![LumaStore six-table database diagram](images/database.svg)
 
-The six core tables declared in `database.sql` are:
+The six core tables are `categories`, `products`, `users`, `orders`, `order_items` and `sessions`. The backend also creates the additional support tables `wishlist`, `reviews` and `coupons`.
 
-| Table | Main columns | Purpose |
-|---|---|---|
-| `categories` | `id` (PK), `name`, `description` | Groups products into categories |
-| `products` | `id` (PK), `category_id` (FK), `name`, `price`, `description` | Stores the products for sale |
-| `users` | `id` (PK), `name`, `email`, `password_hash` | Stores customer account information |
-| `orders` | `id` (PK), `user_id` (FK), `ordered_at`, `status` | Stores each customer's order |
-| `order_items` | `id` (PK), `order_id` (FK), `product_id` (FK), `quantity`, `unit_price` | Stores the products and quantities in each order |
-| `sessions` | `id` (PK), `user_id` (FK), `token_hash`, `expires_at` | Stores hashed login-session tokens and expiry dates |
+| Table | Purpose |
+|---|---|
+| `categories` | Groups products |
+| `products` | Stores product information and prices |
+| `users` | Stores customer accounts and password hashes |
+| `orders` | Stores each customer's order |
+| `order_items` | Stores the products and quantities in an order |
+| `sessions` | Stores hashed login-session tokens and expiry dates |
 
-**Important:** `server.py` also creates three extra feature tables named `wishlist`, `reviews` and `coupons`. So the complete running application has additional support tables beyond these six core tables.
-
-#### Primary keys and foreign keys
-
-- **Primary key (PK):** a unique ID for each row, like a unique student ID.
-- **Foreign key (FK):** a value that links one table to another.
-
-#### How the relationships work
-
-- One category can have many products: `products.category_id` refers to `categories.id`.
-- One user can have many orders: `orders.user_id` refers to `users.id`.
-- One order can have many order items: `order_items.order_id` refers to `orders.id`.
-- One product can appear in many order items: `order_items.product_id` refers to `products.id`.
-- One user can have multiple login sessions: `sessions.user_id` refers to `users.id`.
+**PK** means Primary Key: a unique row ID. **FK** means Foreign Key: a value that links to another table.
 
 ### Diagram 3 – Customer order and admin flow
 
 ![LumaStore order and admin flow](images/order-flow.svg)
 
-**How to understand it:** A customer chooses products, signs in and places a demo order. Python checks the products and available stock, then saves the order and its items. The administrator can view orders and update their status. Customers can see their own order history.
+**How it works:** A customer selects products, signs in and submits an order. Python validates the request and saves the order and its items. An administrator can view orders and update their status. The current admin dashboard loads orders when opened; automatic live refresh is not yet implemented.
 
-**Current limitation:** The admin page loads the latest orders when it opens. It does not yet automatically refresh in real time. The checkout is a demo and does not take real payments.
+### Diagram 4 – Registration and login
+
+![LumaStore registration and login flow](images/account-flow.svg)
+
+**How it works:** The customer enters account details. JavaScript sends them to Python. Python checks the details, hashes the password before saving it, and creates a session. During login, Python checks the entered password against the stored hash.
+
+### Diagram 5 – Product browsing and shopping bag
+
+![LumaStore product browsing and shopping bag flow](images/shopping-flow.svg)
+
+**How it works:** The browser asks the backend for products and displays them. The customer chooses items and adds them to the bag. The bag holds the selection; the backend must validate product IDs, quantities and prices when checkout is submitted.
+
+### Diagram 6 – Administrator and inventory
+
+![LumaStore administrator and inventory flow](images/admin-flow.svg)
+
+**How it works:** The administrator signs in using the account configured by the `ADMIN_EMAIL` environment variable. Python checks the session and admin role before allowing protected actions. The dashboard can show shop information and authorised management controls.
 
 ## 3. How the website works in simple words
 
@@ -162,7 +168,7 @@ A signed-in customer adds products to the bag and checks out. Python checks the 
 | JavaScript API | `js/shop-api.js` |
 | Registration page | `register.html` |
 | Five or more commits | Repository history |
-| System diagrams | Three SVG diagrams in `images/` |
+| System diagrams | Six SVG diagrams in `images/` |
 | Six core database tables | Six tables declared in `database.sql` |
 | Four SQL queries | Section 4 |
 | Five explanations in my own words | Section 5 |
